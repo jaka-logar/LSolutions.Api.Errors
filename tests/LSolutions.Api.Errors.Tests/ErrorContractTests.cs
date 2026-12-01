@@ -21,13 +21,14 @@ public abstract class ErrorContractTests(TestApp app)
     public async Task FluentValidation_failure_is_400_problem_json_with_field_codes_and_args()
     {
         HttpResponseMessage response = await Client.PostAsJsonAsync(
-            "/test/validate", new { name = "", code = "TOO-LONG" }, Ct);
+            "/test/validate", new { name = (string?)null, code = "TOO-LONG" }, Ct);
 
         JsonElement error = await ErrorAssert.IsApiErrorAsync(
             response, HttpStatusCode.BadRequest, CommonErrorCodes.ValidationFailed);
         JsonElement errors = error.GetProperty("errors");
 
-        // Non-nullable Name: FluentValidation's code, not the implicit [Required]'s "invalid".
+        // A null non-nullable Name (it reaches the model with Newtonsoft's default null handling) must get
+        // FluentValidation's code, not the implicit [Required]'s "invalid".
         Assert.Equal("NotEmptyValidator", errors.GetProperty("name")[0].GetProperty("code").GetString());
 
         JsonElement codeError = errors.GetProperty("code")[0];
