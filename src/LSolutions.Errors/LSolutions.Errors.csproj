@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Client-facing error exceptions with a stable code and interpolation args, and the common error codes. No dependencies, so domain and service layers can throw them; LSolutions.Api.Errors turns them into problem+json responses.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LSolutions.Api.Errors" />
+    <InternalsVisibleTo Include="LSolutions.Api.Errors.Tests" />
+  </ItemGroup>
+
+</Project>

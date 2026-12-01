@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LSolutions.Errors/LSolutions.Errors.csproj" />
+    <Project Path="src/LSolutions.Api.Errors/LSolutions.Api.Errors.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LSolutions.Api.Errors.Tests/LSolutions.Api.Errors.Tests.csproj" />
+  </Folder>
+</Solution>

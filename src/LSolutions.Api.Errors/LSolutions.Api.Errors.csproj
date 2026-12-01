@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>One error format for ASP.NET Core APIs: every failure (exceptions, 401/403, FluentValidation, model binding, unknown routes, 405/415) becomes the same RFC 9457 application/problem+json body with a stable code, args and traceId. Two lines to set up: AddApiErrors() and UseApiErrors().</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LSolutions.Errors\LSolutions.Errors.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LSolutions.Api.Errors.Tests" />
+  </ItemGroup>
+
+</Project>
