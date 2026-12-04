@@ -6,8 +6,8 @@ namespace LSolutions.Api.Errors;
 public sealed class ApiErrorsOptions
 {
     /// <summary>
-    ///     Base of the <c>type</c> URI, e.g. <c>https://zdis/errors/</c> gives
-    ///     <c>https://zdis/errors/common.not_found</c>. When <c>null</c>, <c>type</c> is <c>about:blank</c>.
+    ///     Base of the <c>type</c> URI, e.g. <c>https://myapi/errors/</c> gives
+    ///     <c>https://myapi/errors/common.not_found</c>. When <c>null</c>, <c>type</c> is <c>about:blank</c>.
     /// </summary>
     public string? TypeUriBase { get; set; }
 

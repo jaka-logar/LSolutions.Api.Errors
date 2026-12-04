@@ -88,7 +88,7 @@ public sealed class DefaultJsonApp : TestApp
 }
 
 /// <summary>
-///     The settings Zdis, Zsis and Gubanc use.
+///     Settings a typical consumer uses: camelCase, nulls ignored, enums as strings, indented.
 /// </summary>
 public sealed class ConsumerJsonApp : TestApp
 {
