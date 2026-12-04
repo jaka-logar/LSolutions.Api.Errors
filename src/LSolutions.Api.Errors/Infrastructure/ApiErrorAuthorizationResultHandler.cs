@@ -10,6 +10,10 @@ namespace LSolutions.Api.Errors.Infrastructure;
 ///     (<c>common.unauthorized</c> / <c>common.forbidden</c>). The default handler runs the scheme's challenge or
 ///     forbid first, so the status code and the <c>WWW-Authenticate</c> header stay as the scheme sets them.
 /// </summary>
+/// <remarks>
+///     The body is only added to a 401 or 403. A scheme that answers differently, such as a redirect to a login
+///     page, keeps its response untouched.
+/// </remarks>
 internal sealed class ApiErrorAuthorizationResultHandler(ApiErrorWriter writer) : IAuthorizationMiddlewareResultHandler
 {
     private readonly AuthorizationMiddlewareResultHandler _defaultHandler = new();
@@ -25,13 +29,15 @@ internal sealed class ApiErrorAuthorizationResultHandler(ApiErrorWriter writer) 
             return;
         }
 
-        if (authorizeResult.Challenged)
+        int status = context.Response.StatusCode;
+
+        if (authorizeResult.Challenged && status == StatusCodes.Status401Unauthorized)
         {
-            await WriteAsync(context, StatusCodes.Status401Unauthorized, CommonErrorCodes.Unauthorized);
+            await WriteAsync(context, status, CommonErrorCodes.Unauthorized);
         }
-        else if (authorizeResult.Forbidden)
+        else if (authorizeResult.Forbidden && status == StatusCodes.Status403Forbidden)
         {
-            await WriteAsync(context, StatusCodes.Status403Forbidden, CommonErrorCodes.Forbidden);
+            await WriteAsync(context, status, CommonErrorCodes.Forbidden);
         }
     }
 

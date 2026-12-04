@@ -79,6 +79,13 @@ public sealed class TestController : ControllerBase
         return Ok();
     }
 
+    [HttpGet("redirect-login")]
+    [Authorize(AuthenticationSchemes = RedirectAuthHandler.SchemeName)]
+    public IActionResult RedirectLogin()
+    {
+        return Ok();
+    }
+
     [HttpGet("extensions")]
     public IActionResult Extensions()
     {

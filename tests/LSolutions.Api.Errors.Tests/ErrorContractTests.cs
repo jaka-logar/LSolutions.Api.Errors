@@ -159,6 +159,16 @@ public abstract class ErrorContractTests(TestApp app)
     }
 
     [Fact]
+    public async Task A_challenge_that_redirects_is_left_as_the_scheme_wrote_it()
+    {
+        HttpResponseMessage response = await Client.GetAsync("/test/redirect-login", Ct);
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Equal(RedirectAuthHandler.LoginPath, response.Headers.Location?.OriginalString);
+        Assert.Empty(await response.Content.ReadAsStringAsync(Ct));
+    }
+
+    [Fact]
     public async Task Unknown_route_is_404_not_found()
     {
         HttpResponseMessage response = await Client.GetAsync("/test/does-not-exist", Ct);

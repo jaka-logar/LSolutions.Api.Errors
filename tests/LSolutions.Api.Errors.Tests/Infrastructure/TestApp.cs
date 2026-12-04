@@ -51,7 +51,8 @@ public abstract class TestApp : IAsyncLifetime
 
         builder.Services
             .AddAuthentication(TestAuthHandler.SchemeName)
-            .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(TestAuthHandler.SchemeName, null);
+            .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(TestAuthHandler.SchemeName, null)
+            .AddScheme<AuthenticationSchemeOptions, RedirectAuthHandler>(RedirectAuthHandler.SchemeName, null);
         builder.Services.AddAuthorization();
 
         _app = builder.Build();
