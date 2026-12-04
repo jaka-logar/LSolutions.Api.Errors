@@ -138,10 +138,12 @@ The tests run every error path against an in-memory host twice: once with Newton
 ## Releasing
 
 1. Raise `<Version>` in `Directory.Build.props`. Both packages share one version.
-2. Pack: `dotnet pack LSolutions.Api.Errors.slnx -c Release -o artifacts`.
-3. Push both packages to nuget.org:
-   `dotnet nuget push "artifacts/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key <key>`.
-4. Tag the commit with `v<version>` and push the tag.
+2. Commit and push `master`.
+3. Tag the commit with `v<version>` and push the tag.
+
+The tag starts `.github/workflows/publish.yml`, which runs the tests, packs both packages and pushes them to nuget.org. It stops if the tag and `<Version>` differ.
+
+Publishing uses nuget.org [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing), so no API key is stored. It needs a Trusted Publishing policy on nuget.org for this repository and `publish.yml`, and a repository secret `NUGET_USER` with the nuget.org user name.
 
 Published versions can be unlisted on nuget.org, but never deleted.
 
