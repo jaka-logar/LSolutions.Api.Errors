@@ -186,6 +186,22 @@ public abstract class ErrorContractTests(TestApp app)
         Assert.Equal("import.missing_material", importError.GetProperty("code").GetString());
     }
 
+    [Fact]
+    public async Task A_reused_ApiError_instance_is_not_changed_and_each_response_has_its_own_traceId()
+    {
+        HttpResponseMessage first = await Client.GetAsync("/test/shared", Ct);
+        HttpResponseMessage second = await Client.GetAsync("/test/shared", Ct);
+
+        JsonElement firstError = await ErrorAssert.IsApiErrorAsync(first, HttpStatusCode.Conflict, "test.shared");
+        JsonElement secondError = await ErrorAssert.IsApiErrorAsync(second, HttpStatusCode.Conflict, "test.shared");
+
+        Assert.NotEqual(
+            firstError.GetProperty("traceId").GetString(),
+            secondError.GetProperty("traceId").GetString());
+        Assert.Null(TestController.SharedError.TraceId);
+        Assert.Null(TestController.SharedError.Type);
+    }
+
     private const string ModelStateCode = "invalid";
 
     private static JsonElement FirstFieldError(JsonElement error)

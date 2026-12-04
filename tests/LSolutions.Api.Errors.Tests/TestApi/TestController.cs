@@ -17,6 +17,11 @@ public sealed class TestController : ControllerBase
 {
     public const string SecretText = "secret-host:5432 password=hunter2";
 
+    /// <summary>
+    ///     One instance returned by every request to <c>/test/shared</c>, the way a host might cache an error.
+    /// </summary>
+    public static readonly ApiError SharedError = ApiErrorFactory.Create(StatusCodes.Status409Conflict, "test.shared");
+
     [HttpPost("validate")]
     public IActionResult Validate(TestRequest request)
     {
@@ -83,6 +88,12 @@ public sealed class TestController : ControllerBase
         };
 
         return new ApiErrorResult(error);
+    }
+
+    [HttpGet("shared")]
+    public IActionResult Shared()
+    {
+        return new ApiErrorResult(SharedError);
     }
 }
 
