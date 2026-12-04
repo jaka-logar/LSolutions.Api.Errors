@@ -39,6 +39,24 @@ public abstract class ErrorContractTests(TestApp app)
     }
 
     [Fact]
+    public async Task Failures_of_whole_request_rules_are_keyed_request()
+    {
+        HttpResponseMessage response = await Client.PostAsJsonAsync(
+            "/test/validate", new { name = "Sokol", count = -2 }, Ct);
+
+        JsonElement error = await ErrorAssert.IsApiErrorAsync(
+            response, HttpStatusCode.BadRequest, CommonErrorCodes.ValidationFailed);
+        JsonElement errors = error.GetProperty("errors");
+
+        // One from a rule with an empty property name, one from a failure with a null property name.
+        string[] codes = errors.GetProperty("request").EnumerateArray()
+            .Select(fieldError => fieldError.GetProperty("code").GetString()!)
+            .ToArray();
+        Assert.Equal(["PredicateValidator", "test.no_property"], codes);
+        Assert.Single(errors.EnumerateObject());
+    }
+
+    [Fact]
     public async Task Malformed_json_is_400_problem_json()
     {
         using StringContent body = new("{ \"name\": ", Encoding.UTF8, "application/json");

@@ -100,7 +100,7 @@ To return an error from an action or filter instead of throwing, use `new ApiErr
 | `status` | The HTTP status code. |
 | `code` | A stable `area.reason` code the client translates. It is the only source of displayed text. |
 | `args` | Interpolation values for the translated message. |
-| `errors` | Per-field errors, keyed by the camel-cased field path. A field error's `code` is the FluentValidation error code, or `invalid` for a value that couldn't be read. Its `args` are the validator's placeholder values. |
+| `errors` | Per-field errors, keyed by the camel-cased field path. A failure that belongs to no field (a malformed or missing body, a rule on the whole request) is under `request`. A field error's `code` is the FluentValidation error code, or `invalid` for a value that couldn't be read. Its `args` are the validator's placeholder values. |
 | `traceId` | The W3C trace id of the request, for finding it in the logs. |
 
 **The shape is fixed by the package,** whatever the host's JSON settings:

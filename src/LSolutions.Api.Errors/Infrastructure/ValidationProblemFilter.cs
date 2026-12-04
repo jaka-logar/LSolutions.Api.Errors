@@ -42,7 +42,8 @@ internal sealed class ValidationProblemFilter : IAsyncActionFilter
 
             foreach (ValidationFailure failure in result.Errors)
             {
-                string field = Naming.ToCamelCase(failure.PropertyName);
+                // A rule on the whole request has no property name; its failure goes under the request key.
+                string field = FieldKey.For(failure.PropertyName);
 
                 if (!errors.TryGetValue(field, out List<ApiFieldError>? fieldErrors))
                 {

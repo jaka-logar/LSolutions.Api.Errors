@@ -1,4 +1,5 @@
 using FluentValidation;
+using FluentValidation.Results;
 using LSolutions.Errors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -115,5 +116,15 @@ public sealed class TestRequestValidator : AbstractValidator<TestRequest>
     {
         RuleFor(x => x.Name).NotEmpty();
         RuleFor(x => x.Code).MaximumLength(5);
+
+        // Rules on the whole request: their failures belong to no field.
+        RuleFor(x => x).Must(x => x.Count >= 0);
+        RuleFor(x => x).Custom((request, context) =>
+        {
+            if (request.Count == -2)
+            {
+                context.AddFailure(new ValidationFailure(null, "no property") { ErrorCode = "test.no_property" });
+            }
+        });
     }
 }

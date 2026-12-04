@@ -16,11 +16,6 @@ internal static class ModelStateErrorFactory
     /// </summary>
     internal const string BindingErrorCode = "invalid";
 
-    /// <summary>
-    ///     Field key for a failure that belongs to no field (e.g. the whole body is malformed or missing).
-    /// </summary>
-    internal const string RequestField = "request";
-
     public static IActionResult Create(ActionContext context)
     {
         Dictionary<string, IReadOnlyList<ApiFieldError>> errors = new(StringComparer.OrdinalIgnoreCase);
@@ -32,7 +27,7 @@ internal static class ModelStateErrorFactory
                 continue;
             }
 
-            string field = Naming.ToCamelCase(NormalizeKey(key));
+            string field = FieldKey.For(StripJsonPathRoot(key));
             errors[field] = [new ApiFieldError { Code = BindingErrorCode }];
         }
 
@@ -42,10 +37,10 @@ internal static class ModelStateErrorFactory
 
     /// <summary>
     ///     JSON input errors are keyed by a JSON path (<c>$.name</c>, <c>$</c>); body-level errors by an empty key.
+    ///     Without the path root both end up empty, which <see cref="FieldKey.For" /> maps to the request key.
     /// </summary>
-    private static string NormalizeKey(string key)
+    private static string StripJsonPathRoot(string key)
     {
-        string field = key.StartsWith('$') ? key.TrimStart('$').TrimStart('.') : key;
-        return string.IsNullOrEmpty(field) ? RequestField : field;
+        return key.StartsWith('$') ? key.TrimStart('$').TrimStart('.') : key;
     }
 }
