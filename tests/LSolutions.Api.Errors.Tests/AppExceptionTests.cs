@@ -64,6 +64,9 @@ public sealed class AppExceptionTests
         Assert.Equal(CommonErrorCodes.MethodNotAllowed, ApiErrorFactory.CodeForStatus(405));
         Assert.Equal(CommonErrorCodes.UnsupportedMediaType, ApiErrorFactory.CodeForStatus(415));
         Assert.Equal(CommonErrorCodes.BadRequest, ApiErrorFactory.CodeForStatus(422));
-        Assert.Equal(CommonErrorCodes.Unexpected, ApiErrorFactory.CodeForStatus(503));
+        Assert.Equal(CommonErrorCodes.TooManyRequests, ApiErrorFactory.CodeForStatus(429));
+        Assert.Equal(CommonErrorCodes.Unexpected, ApiErrorFactory.CodeForStatus(501));
+        Assert.Equal(CommonErrorCodes.UpstreamUnavailable, ApiErrorFactory.CodeForStatus(502));
+        Assert.Equal(CommonErrorCodes.ServiceUnavailable, ApiErrorFactory.CodeForStatus(503));
     }
 }

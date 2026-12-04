@@ -61,7 +61,9 @@ public static class ApiErrorFactory
             StatusCodes.Status405MethodNotAllowed => CommonErrorCodes.MethodNotAllowed,
             StatusCodes.Status413PayloadTooLarge => CommonErrorCodes.PayloadTooLarge,
             StatusCodes.Status415UnsupportedMediaType => CommonErrorCodes.UnsupportedMediaType,
+            StatusCodes.Status429TooManyRequests => CommonErrorCodes.TooManyRequests,
             StatusCodes.Status502BadGateway => CommonErrorCodes.UpstreamUnavailable,
+            StatusCodes.Status503ServiceUnavailable => CommonErrorCodes.ServiceUnavailable,
             >= StatusCodes.Status500InternalServerError => CommonErrorCodes.Unexpected,
             _ => CommonErrorCodes.BadRequest
         };

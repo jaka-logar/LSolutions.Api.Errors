@@ -47,6 +47,11 @@ public static class CommonErrorCodes
     public const string UnsupportedMediaType = "common.unsupported_media_type";
 
     /// <summary>
+    ///     The client sent too many requests and should retry later (429).
+    /// </summary>
+    public const string TooManyRequests = "common.too_many_requests";
+
+    /// <summary>
     ///     An unexpected server error (500).
     /// </summary>
     public const string Unexpected = "common.unexpected";
@@ -55,4 +60,9 @@ public static class CommonErrorCodes
     ///     An upstream dependency failed or was unreachable (502).
     /// </summary>
     public const string UpstreamUnavailable = "common.upstream_unavailable";
+
+    /// <summary>
+    ///     The service can't handle the request right now, e.g. it is overloaded or rejecting requests (503).
+    /// </summary>
+    public const string ServiceUnavailable = "common.service_unavailable";
 }

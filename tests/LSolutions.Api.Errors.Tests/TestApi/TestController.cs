@@ -65,6 +65,12 @@ public sealed class TestController : ControllerBase
         return NotFound();
     }
 
+    [HttpGet("result-status/{status:int}")]
+    public IActionResult ResultStatus(int status)
+    {
+        return StatusCode(status);
+    }
+
     [HttpGet("protected")]
     [Authorize]
     public IActionResult Protected()

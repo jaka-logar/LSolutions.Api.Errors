@@ -203,6 +203,16 @@ public abstract class ErrorContractTests(TestApp app)
         await ErrorAssert.IsApiErrorAsync(response, HttpStatusCode.NotFound, CommonErrorCodes.NotFound);
     }
 
+    [Theory]
+    [InlineData(HttpStatusCode.TooManyRequests, CommonErrorCodes.TooManyRequests)]
+    [InlineData(HttpStatusCode.ServiceUnavailable, CommonErrorCodes.ServiceUnavailable)]
+    public async Task Bodiless_rejection_gets_its_own_code(HttpStatusCode status, string code)
+    {
+        HttpResponseMessage response = await Client.GetAsync($"/test/result-status/{(int)status}", Ct);
+
+        await ErrorAssert.IsApiErrorAsync(response, status, code);
+    }
+
     [Fact]
     public async Task Extensions_are_written_as_top_level_members()
     {

@@ -121,8 +121,10 @@ To return an error from an action or filter instead of throwing, use `new ApiErr
 | `common.method_not_allowed` | 405 |
 | `common.payload_too_large` | 413 |
 | `common.unsupported_media_type` | 415 |
+| `common.too_many_requests` | 429 |
 | `common.unexpected` | 500, and any other bodiless 5xx |
 | `common.upstream_unavailable` | 502 |
+| `common.service_unavailable` | 503 |
 
 ## Development
 
